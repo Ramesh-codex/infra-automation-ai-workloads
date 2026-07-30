@@ -2,7 +2,7 @@
 
 A simulated distributed AI training pipeline with full observability — and a
 documented, measured reliability investigation that reduced task failures by
-~52%.
+~52%.  ![Cluster health dashboard](docs/dashboard.png)
 
 A Python scheduler dispatches ML-pipeline tasks (`data_load`, `preprocess`,
 `train_step`, `checkpoint`, `evaluate`) to worker nodes through Redis.
