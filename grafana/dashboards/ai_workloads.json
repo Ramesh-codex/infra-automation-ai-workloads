@@ -1,0 +1,97 @@
+{
+  "title": "AI Workloads - Cluster Health",
+  "uid": "ai-workloads",
+  "timezone": "browser",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Task Throughput (completed/sec by node)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (node) (rate(worker_tasks_completed_total[1m]))",
+          "legendFormat": "{{node}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Failure Rate (failed/sec by task type)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum by (task_type) (rate(worker_tasks_failed_total[1m]))",
+          "legendFormat": "{{task_type}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Task Duration p95 (seconds, by task type)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, task_type) (rate(worker_task_duration_seconds_bucket[2m])))",
+          "legendFormat": "{{task_type}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Queue Depth (pending tasks)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 6, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "scheduler_queue_depth", "legendFormat": "pending" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "I/O Pressure by Node",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 6, "x": 18, "y": 8 },
+      "fieldConfig": { "defaults": { "max": 1, "min": 0 } },
+      "targets": [
+        { "expr": "worker_io_pressure", "legendFormat": "{{node}}" }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Retries Scheduled (total)",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "sum(scheduler_retries_total)", "legendFormat": "retries" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Active Tasks (cluster)",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 16 },
+      "targets": [
+        { "expr": "sum(worker_active_tasks)", "legendFormat": "active" }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Success Ratio (last 5m)",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 16 },
+      "fieldConfig": { "defaults": { "unit": "percentunit", "max": 1, "min": 0 } },
+      "targets": [
+        {
+          "expr": "sum(rate(worker_tasks_completed_total[5m])) / (sum(rate(worker_tasks_completed_total[5m])) + sum(rate(worker_tasks_failed_total[5m])))",
+          "legendFormat": "success"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}
