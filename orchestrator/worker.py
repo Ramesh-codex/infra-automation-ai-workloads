@@ -16,8 +16,12 @@ from prometheus_client import Counter, Gauge, Histogram, start_http_server
 from tasks import TaskFailure, run_task
 
 REDIS_HOST = os.getenv("REDIS_HOST", "redis")
+REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+METRICS_PORT = int(os.getenv("METRICS_PORT", "9100"))
 NODE_NAME = os.getenv("NODE_NAME", "worker")
 CONCURRENCY = int(os.getenv("CONCURRENCY", "4"))
+# Max I/O-bound tasks at once. Set equal to CONCURRENCY to turn the cap off.
+IO_CONCURRENCY = int(os.getenv("IO_CONCURRENCY", str(max(1, CONCURRENCY // 2))))
 QUEUE_KEY = "ai_tasks"
 
 TASKS_COMPLETED = Counter(
@@ -42,7 +46,8 @@ IO_PRESSURE = Gauge(
 
 _io_active = 0
 _lock = threading.Lock()
-_io_semaphore = threading.Semaphore(max(1, int(os.getenv("CONCURRENCY", "4")) // 2))  
+_io_semaphore = threading.Semaphore(IO_CONCURRENCY)
+
 
 def _io_pressure() -> float:
     with _lock:
@@ -81,7 +86,7 @@ def handle(task: dict, r: redis.Redis) -> None:
         ACTIVE_TASKS.labels(node=NODE_NAME).dec()
 
 def worker_loop() -> None:
-    r = redis.Redis(host=REDIS_HOST, port=6379, decode_responses=True)
+    r = redis.Redis(host=REDIS_HOST, port=REDIS_PORT, decode_responses=True)
     while True:
         item = r.blpop(QUEUE_KEY, timeout=5)
         if item is None:
@@ -91,7 +96,7 @@ def worker_loop() -> None:
 
 
 def main() -> None:
-    start_http_server(9100)
+    start_http_server(METRICS_PORT)
     print(f"[{NODE_NAME}] started with {CONCURRENCY} slots", flush=True)
     threads = [
         threading.Thread(target=worker_loop, daemon=True) for _ in range(CONCURRENCY)
