@@ -1,0 +1,142 @@
+{
+  "settings": {
+    "minutes": 15.0,
+    "warmup": 2.0,
+    "repeats": 3,
+    "tick": 1.0,
+    "out": "bench/results.json"
+  },
+  "summary": {
+    "baseline": {
+      "attempt_failure_pct_mean": 22.15,
+      "attempt_failure_pct_range": [
+        20.13,
+        23.88
+      ],
+      "dropped_tasks_mean": 47.3,
+      "attempts_mean": 2572,
+      "queue_end_mean": 60
+    },
+    "io_cap": {
+      "attempt_failure_pct_mean": 14.53,
+      "attempt_failure_pct_range": [
+        14.09,
+        15.12
+      ],
+      "dropped_tasks_mean": 14.0,
+      "attempts_mean": 2407,
+      "queue_end_mean": 30
+    },
+    "io_cap+backoff": {
+      "attempt_failure_pct_mean": 14.3,
+      "attempt_failure_pct_range": [
+        13.08,
+        15.79
+      ],
+      "dropped_tasks_mean": 16.0,
+      "attempts_mean": 2486,
+      "queue_end_mean": 14
+    }
+  },
+  "runs": [
+    {
+      "config": "baseline",
+      "repeat": 0,
+      "ok": 2047.0,
+      "failed": 516.0,
+      "scheduled": 2080.0,
+      "dropped": 45.0,
+      "attempt_failure_pct": 20.13,
+      "queue_start": 13.0,
+      "queue_end": 4.0
+    },
+    {
+      "config": "io_cap",
+      "repeat": 0,
+      "ok": 2080.0,
+      "failed": 341.0,
+      "scheduled": 2113.0,
+      "dropped": 7.0,
+      "attempt_failure_pct": 14.09,
+      "queue_start": 1.0,
+      "queue_end": 29.0
+    },
+    {
+      "config": "io_cap+backoff",
+      "repeat": 0,
+      "ok": 2141.0,
+      "failed": 349.0,
+      "scheduled": 2132.0,
+      "dropped": 13.0,
+      "attempt_failure_pct": 14.02,
+      "queue_start": 21.0,
+      "queue_end": 0.0
+    },
+    {
+      "config": "baseline",
+      "repeat": 1,
+      "ok": 2009.0,
+      "failed": 581.0,
+      "scheduled": 2146.0,
+      "dropped": 46.0,
+      "attempt_failure_pct": 22.43,
+      "queue_start": 0.0,
+      "queue_end": 88.0
+    },
+    {
+      "config": "io_cap",
+      "repeat": 1,
+      "ok": 2083.0,
+      "failed": 350.0,
+      "scheduled": 2116.0,
+      "dropped": 17.0,
+      "attempt_failure_pct": 14.39,
+      "queue_start": 27.0,
+      "queue_end": 42.0
+    },
+    {
+      "config": "io_cap+backoff",
+      "repeat": 1,
+      "ok": 2160.0,
+      "failed": 325.0,
+      "scheduled": 2178.0,
+      "dropped": 13.0,
+      "attempt_failure_pct": 13.08,
+      "queue_start": 0.0,
+      "queue_end": 0.0
+    },
+    {
+      "config": "baseline",
+      "repeat": 2,
+      "ok": 1951.0,
+      "failed": 612.0,
+      "scheduled": 2053.0,
+      "dropped": 51.0,
+      "attempt_failure_pct": 23.88,
+      "queue_start": 40.0,
+      "queue_end": 87.0
+    },
+    {
+      "config": "io_cap",
+      "repeat": 2,
+      "ok": 2009.0,
+      "failed": 358.0,
+      "scheduled": 2040.0,
+      "dropped": 18.0,
+      "attempt_failure_pct": 15.12,
+      "queue_start": 1.0,
+      "queue_end": 18.0
+    },
+    {
+      "config": "io_cap+backoff",
+      "repeat": 2,
+      "ok": 2090.0,
+      "failed": 392.0,
+      "scheduled": 2154.0,
+      "dropped": 22.0,
+      "attempt_failure_pct": 15.79,
+      "queue_start": 6.0,
+      "queue_end": 43.0
+    }
+  ]
+}
